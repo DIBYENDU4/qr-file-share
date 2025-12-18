@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>QuickShare – QR File Transfer</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .card {
+            background: #ffffff;
+            width: 100%;
+            max-width: 420px;
+            border-radius: 18px;
+            padding: 28px;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+
+        h1 {
+            margin: 0 0 10px;
+            font-size: 24px;
+            font-weight: 700;
+            color: #1f2937;
+        }
+
+        p.subtitle {
+            color: #6b7280;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        input[type="file"] {
+            width: 100%;
+            padding: 12px;
+            border: 2px dashed #c7d2fe;
+            border-radius: 12px;
+            background: #f8fafc;
+            cursor: pointer;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 16px;
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: white;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 25px rgba(99,102,241,0.4);
+        }
+
+        .qr-section {
+            margin-top: 28px;
+        }
+
+        .qr-section img {
+            width: 200px;
+            border-radius: 12px;
+            margin-bottom: 12px;
+        }
+
+        .expiry {
+            background: #fef3c7;
+            color: #92400e;
+            font-size: 13px;
+            padding: 8px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        a.download {
+            display: inline-block;
+            margin-top: 8px;
+            text-decoration: none;
+            color: #4f46e5;
+            font-weight: 600;
+        }
+
+        footer {
+            margin-top: 18px;
+            font-size: 12px;
+            color: #9ca3af;
+        }
+
+        /* Developer Credit */
+        .dev-credit {
+            position: fixed;
+            bottom: 14px;
+            right: 18px;
+            font-size: 12px;
+            color: #ffffff;
+            opacity: 0.8;
+            font-weight: 500;
+            z-index: 1000;
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h1>QuickShare</h1>
+    <p class="subtitle">Upload a file & scan QR to download instantly</p>
+
+    <form method="post" enctype="multipart/form-data">
+        <input type="file" name="file" required>
+        <button type="submit">Upload & Generate QR</button>
+    </form>
+
+    {% if qr_image %}
+    <div class="qr-section">
+        <div class="expiry">⏱ File expires in 5 minutes</div>
+        <img src="/{{ qr_image }}" alt="QR Code">
+        <div>
+            <a class="download" href="{{ download_url }}">Direct Download Link</a>
+        </div>
+    </div>
+    {% endif %}
+
+    <footer>
+        Secure • Fast • No Login
+    </footer>
+</div>
+
+<!-- Developer Credit -->
+<div class="dev-credit">
+    Developed by: <strong>Technopolis Team</strong>
+</div>
+
+</body>
+</html>
